@@ -90,7 +90,7 @@ export const translations: Record<Language, Translation> = {
       and: "and",
       creativeDesign: "creative design",
       subtitle:
-        "Crafting user-centered digital products that are simple to use, visually refined, and built to achieve business goals.",
+        "I’m a UI/UX Designer and Developer with 3+ years of experience, ready to help you design and build digital products.",
       cta: "See My Best Work",
     },
     work: {

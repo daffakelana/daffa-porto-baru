@@ -52,7 +52,7 @@ export function ProjectCard({
             </h3>
 
             {/* Description */}
-            <p className="body-1 hidden md:block text-[var(--text-color-secondary)]">
+            <p className="body-1 hidden md:line-clamp-3 text-[var(--text-color-secondary)]">
               {description}
             </p>
           </div>

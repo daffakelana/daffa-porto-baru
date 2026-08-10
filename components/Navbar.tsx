@@ -60,7 +60,7 @@ export default function Navbar() {
   return (
     <>
       <nav
-        className="fixed left-1/2 top-0 z-40 w-full max-w-[1400px] -translate-x-1/2
+        className="fixed left-1/2 top-0 z-40 w-full -translate-x-1/2
                   border-b border-x border-[var(--divider-color)]
                   bg-[var(--background-color-default)] py-2"
       >        <div className="w-full mx-auto px-4 md:px-4">
