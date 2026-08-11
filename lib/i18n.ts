@@ -58,6 +58,8 @@ export interface Translation {
     content: string;
     collapseSidebar: string;
     expandSidebar: string;
+    share: string;
+    linkCopied: string;
   };
 }
 
@@ -122,7 +124,9 @@ export const translations: Record<Language, Translation> = {
       content: "Content",
       collapseSidebar: "Collapse sidebar",
       expandSidebar: "Expand sidebar",
-    },
+      share: "Share",
+      linkCopied: "Link copied",
+    }
   },
   id: {
     nav: {
@@ -180,10 +184,13 @@ export const translations: Record<Language, Translation> = {
           "Saya sedang menyiapkan sesuatu yang menarik. Halaman ini belum tersedia, tapi akan segera siap.",
       },
     },
-    detail: {
-      content: "Konten",
-      collapseSidebar: "Tutup sidebar",
-      expandSidebar: "Buka sidebar",
-    },
+   detail: {
+  content: "Konten",
+  collapseSidebar: "Tutup sidebar",
+  expandSidebar: "Buka sidebar",
+  share: "Bagikan",
+  linkCopied: "Link disalin",
+},
   },
+  
 };

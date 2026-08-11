@@ -27,6 +27,7 @@ export interface MetaRow {
 interface DetailHeaderProps {
   title: string;
   meta: MetaRow[];
+  actions?: React.ReactNode;   // ← baru
   className?: string;
 }
 
@@ -53,11 +54,13 @@ function Badge({ label, icon: Icon, iconColor }: MetaBadge) {
 //  COMPONENT
 // ======================================================
 
-export function DetailHeader({ title, meta, className }: DetailHeaderProps) {
+export function DetailHeader({ title, meta, actions, className }: DetailHeaderProps) {
   return (
     <header className={cn("flex w-full flex-col gap-8", className)}>
-      <h1 className="display-2 text-[var(--text-color-default)]">{title}</h1>
-
+      <div className="flex items-start justify-between gap-4">
+        <h1 className="display-2 text-[var(--text-color-default)]">{title}</h1>
+        {actions}
+      </div>
       <dl
         className="overflow-hidden rounded-lg border"
         style={{

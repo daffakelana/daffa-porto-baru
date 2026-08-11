@@ -9,6 +9,7 @@ import { DetailSidebar } from "@/components/DetailSidebar";
 import { BlockRenderer } from "@/components/blocks/BlockRenderer";
 import { groupSections, mapMetaRows, mapSidebar } from "@/lib/project-detail";
 import type { ProjectDetailResponse } from "@/lib/types/project";
+import { ShareButton } from "./ShareButton";
 
 interface ProjectDetailViewProps {
   data: ProjectDetailResponse;
@@ -70,8 +71,11 @@ export function ProjectDetailView({ data }: ProjectDetailViewProps) {
         {/* Content */}
         <div className="w-full py-8 pt-[93px] md:pt-[56px]">
           <div className="container mx-auto flex max-w-[595px] flex-col gap-12 px-4 md:px-0">
-            <DetailHeader title={title} meta={meta} />
-
+          <DetailHeader
+            title={project.project.title_en}
+            meta={meta}
+            actions={<ShareButton title={project.project.title_en} />}
+          />
             <div
               aria-hidden="true"
               className="h-px w-full bg-(--divider-color)"

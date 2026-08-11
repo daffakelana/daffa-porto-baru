@@ -52,6 +52,14 @@ function blockContent(block: ProjectBlock, language: Language): string {
   return (language === "id" ? block.content_id : block.content_en) ?? "";
 }
 
+
+export interface ProjectSeo {
+  title: string;
+  description: string;
+  image: string | null;
+  imageAlt: string;
+}
+
 // ======================================================
 //  META
 // ======================================================
@@ -150,4 +158,46 @@ export function mapSidebar(sections: GroupedSection[]): SidebarSection[] {
       items,
     };
   });
+}
+
+
+function findFirstImage(
+  data: ProjectDetailResponse,
+): { url: string; alt: string | null } | null {
+  for (const section of data.sections) {
+    for (const block of section.blocks) {
+      if (block.type === "image" && block.media?.public_url) {
+        return {
+          url: block.media.public_url,
+          alt: block.media.alt_en ?? block.media.alt_id,
+        };
+      }
+    }
+  }
+  return null;
+}
+
+export function mapSeo(
+  data: ProjectDetailResponse,
+  language: "en" | "id",
+): ProjectSeo {
+  const p = data.project;
+
+  const title = language === "id" ? p.title_id : p.title_en;
+  const description = language === "id" ? p.description_id : p.description_en;
+
+  // Prioritas: cover dari RPC → gambar pertama di konten → null.
+  const cover = p.cover?.public_url
+    ? {
+        url: p.cover.public_url,
+        alt: language === "id" ? p.cover.alt_id : p.cover.alt_en,
+      }
+    : findFirstImage(data);
+
+  return {
+    title,
+    description: description ?? "",
+    image: cover?.url ?? null,
+    imageAlt: cover?.alt ?? title,
+  };
 }

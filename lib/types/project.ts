@@ -64,6 +64,7 @@ export interface ProjectDetail {
   type_en: string;
   type_id: string;
   year: number;
+  cover?: ProjectMedia | null;   // ← di sini
 }
 
 export interface ProjectDetailResponse {

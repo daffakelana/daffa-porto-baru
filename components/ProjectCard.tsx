@@ -1,6 +1,7 @@
 "use client";
 
 import { Button } from "@/components/Button";
+import Link from "next/link";
 
 interface ProjectCardProps {
   company: string;
@@ -88,13 +89,13 @@ export function ProjectCard({
     </article>
   );
 
-  if (href) {
-    return (
-      <a href={href} className="block">
-        {CardInner}
-      </a>
-    );
-  }
+ {href ? (
+  <Link href={href} className="w-fit">
+    <Button>{readMoreLabel}</Button>
+  </Link>
+) : (
+  <Button className="w-fit">{readMoreLabel}</Button>
+)}
 
   return CardInner;
 }
