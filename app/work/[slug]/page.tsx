@@ -22,6 +22,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const description = project.description_en ?? undefined;
   const image = pickOgImage(data);
   const url = `/work/${project.slug}`;
+  const cover = pickOgImage(data); // sudah difilter raster
 
   return {
     title,
@@ -33,6 +34,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       description,
       url,
       siteName: "Daffa Putra Pratama",
+      ...(cover ? { images: [{ ...cover, alt: project.title_en }] } : {}),
     },
       twitter: {
       card: "summary_large_image",

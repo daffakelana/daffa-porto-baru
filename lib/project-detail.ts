@@ -52,23 +52,18 @@ function blockContent(block: ProjectBlock, language: Language): string {
   return (language === "id" ? block.content_id : block.content_en) ?? "";
 }
 
+const RASTER = /\.(png|jpe?g)(\?|$)/i;
 
 /** Ambil gambar pertama dari sections untuk dipakai sebagai OG image. */
 export function pickOgImage(data: ProjectDetailResponse) {
   for (const section of data.sections) {
     for (const block of section.blocks) {
-      if (block.type === "image" && block.media?.public_url) {
-        const url = new URL(
-          block.media.public_url.replace("/object/public/", "/render/image/public/")
-        );
-        url.searchParams.set("width", "1200");
-        url.searchParams.set("height", "630");
-        url.searchParams.set("resize", "cover");
-        url.searchParams.set("quality", "75");
-        url.searchParams.set("format", "origin"); // hindari WebP otomatis
-
-        return { url: url.toString(), width: 1200, height: 630 };
-      }
+      const m = block.media;
+      if (block.type !== "image" || !m?.public_url) continue;
+      if (!RASTER.test(m.public_url)) continue;          // buang SVG
+      if (!m.width || !m.height) continue;                // dimensi tak diketahui
+      if (m.width < 600 || m.width > 2400) continue;      // terlalu kecil / terlalu besar
+      return { url: m.public_url, width: m.width, height: m.height };
     }
   }
   return null;
