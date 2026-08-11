@@ -54,17 +54,20 @@ function blockContent(block: ProjectBlock, language: Language): string {
 
 
 /** Ambil gambar pertama dari sections untuk dipakai sebagai OG image. */
-export function pickOgImage(
-  data: ProjectDetailResponse
-): { url: string; width?: number; height?: number } | null {
+export function pickOgImage(data: ProjectDetailResponse) {
   for (const section of data.sections) {
     for (const block of section.blocks) {
       if (block.type === "image" && block.media?.public_url) {
-        return {
-          url: block.media.public_url,
-          width: block.media.width ?? undefined,
-          height: block.media.height ?? undefined,
-        };
+        const url = new URL(
+          block.media.public_url.replace("/object/public/", "/render/image/public/")
+        );
+        url.searchParams.set("width", "1200");
+        url.searchParams.set("height", "630");
+        url.searchParams.set("resize", "cover");
+        url.searchParams.set("quality", "75");
+        url.searchParams.set("format", "origin"); // hindari WebP otomatis
+
+        return { url: url.toString(), width: 1200, height: 630 };
       }
     }
   }
