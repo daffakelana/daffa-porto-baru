@@ -33,15 +33,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       description,
       url,
       siteName: "Daffa Putra Pratama",
-      images: image
-        ? [{ url: image.url, width: image.width, height: image.height, alt: project.title_en }]
-        : undefined,
     },
-    twitter: {
-      card: image ? "summary_large_image" : "summary",
+      twitter: {
+      card: "summary_large_image",
       title,
       description,
-      images: image ? [image.url] : undefined,
     },
   };
 }

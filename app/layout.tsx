@@ -82,6 +82,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+   metadataBase: new URL(
+    process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"
+  ),
   title: "Daffa Putra — User Interface Designer",
   description: "Portfolio of Daffa Putra, a User Interface Designer crafting user-centered digital products.",
 };
