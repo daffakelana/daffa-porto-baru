@@ -302,3 +302,53 @@ body {
     transform: translateY(0);
   }
 }
+
+/* globals.css */
+.rich-text > * + * {
+  margin-top: 1rem;
+}
+
+.rich-text p:empty {
+  display: none;
+}
+
+.rich-text strong,
+.rich-text b {
+  font-weight: 600;
+  color: var(--text-color-default);
+}
+
+.rich-text em { font-style: italic; }
+.rich-text u  { text-decoration: underline; }
+.rich-text s  { text-decoration: line-through; }
+
+.rich-text a {
+  color: var(--primary-base);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.rich-text a:hover { color: var(--primary-strong); }
+
+.rich-text ul,
+.rich-text ol {
+  padding-left: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+}
+.rich-text ul { list-style: disc; }
+.rich-text ol { list-style: decimal; }
+.rich-text li::marker { color: var(--text-color-tertiary); }
+
+.rich-text blockquote {
+  padding-left: 1rem;
+  border-left: 2px solid var(--divider-color);
+  color: var(--text-color-tertiary);
+}
+
+.rich-text code {
+  padding: 0.125rem 0.375rem;
+  border-radius: 0.25rem;
+  background: var(--background-color-hover);
+  font-size: 0.9em;
+}

@@ -53,6 +53,24 @@ function blockContent(block: ProjectBlock, language: Language): string {
 }
 
 
+/** Ambil gambar pertama dari sections untuk dipakai sebagai OG image. */
+export function pickOgImage(
+  data: ProjectDetailResponse
+): { url: string; width?: number; height?: number } | null {
+  for (const section of data.sections) {
+    for (const block of section.blocks) {
+      if (block.type === "image" && block.media?.public_url) {
+        return {
+          url: block.media.public_url,
+          width: block.media.width ?? undefined,
+          height: block.media.height ?? undefined,
+        };
+      }
+    }
+  }
+  return null;
+}
+
 export interface ProjectSeo {
   title: string;
   description: string;

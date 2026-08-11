@@ -2,6 +2,7 @@
 
 import type { Language } from "@/lib/i18n";
 import type { ProjectBlock } from "@/lib/types/project";
+import { sanitizeHtml, isEmptyHtml } from "@/lib/html";
 
 interface BlockProps {
   block: ProjectBlock;
@@ -34,12 +35,17 @@ function Caption({ text }: { text: string }) {
 }
 
 function ParagraphBlock({ block, language }: BlockProps) {
-  const html = contentOf(block, language);
-  if (!html) return null;
+    
+  const raw = contentOf(block, language);
+  console.log("RAW:", raw);
+  console.log("CLEAN:", sanitizeHtml(raw));
+  
+  if (isEmptyHtml(raw)) return null;
+
   return (
     <div
-      className="body-1 rich-text text-[var(--text-color-secondary)]"
-      dangerouslySetInnerHTML={{ __html: html }}
+      className="rich-text body-1 text-[var(--text-color-secondary)]"
+      dangerouslySetInnerHTML={{ __html: sanitizeHtml(raw) }}
     />
   );
 }
@@ -55,7 +61,7 @@ function QuoteBlock({ block, language }: BlockProps) {
     >
       <blockquote
         className="body-1 rich-text text-[var(--text-color-default)]"
-        dangerouslySetInnerHTML={{ __html: html }}
+        dangerouslySetInnerHTML={{ __html: sanitizeHtml(html) }}
       />
       <Caption text={captionOf(block, language)} />
     </figure>
@@ -105,6 +111,8 @@ function EmbedBlock({ block, language }: BlockProps) {
 }
 
 export function BlockRenderer({ block, language }: BlockProps) {
+  console.log("BLOCK:", block.type, JSON.stringify(block.content_en?.slice(0, 80)));
+
   switch (block.type) {
     case "paragraph":
       return <ParagraphBlock block={block} language={language} />;
