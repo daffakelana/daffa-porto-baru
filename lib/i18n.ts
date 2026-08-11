@@ -183,14 +183,14 @@ export const translations: Record<Language, Translation> = {
         description:
           "Saya sedang menyiapkan sesuatu yang menarik. Halaman ini belum tersedia, tapi akan segera siap.",
       },
+      },
+      detail: {
+        content: "Konten",
+        collapseSidebar: "Tutup sidebar",
+        expandSidebar: "Buka sidebar",
+        share: "Bagikan",
+        linkCopied: "Link disalin",
     },
-   detail: {
-  content: "Konten",
-  collapseSidebar: "Tutup sidebar",
-  expandSidebar: "Buka sidebar",
-  share: "Bagikan",
-  linkCopied: "Link disalin",
-},
   },
   
 };
