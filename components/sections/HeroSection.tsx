@@ -213,10 +213,11 @@ export function HeroSection() {
               <h1
                 id="hero-heading"
                 className="
-                  max-w-[20ch] text-pretty font-normal
-                  text-[clamp(1.5rem,6.2vw,2.25rem)]
-                  leading-[1.12] tracking-[-0.04em]
-                  lg:text-[clamp(2rem,3.6vw,3.25rem)] lg:leading-[1.1] lg:tracking-[-0.06em]
+                  max-w-[16ch] text-pretty font-normal
+                  text-[clamp(2rem,8.5vw,2.75rem)]
+                  leading-[1.08] tracking-[-0.03em]
+                  lg:max-w-[20ch] lg:text-[clamp(2rem,3.6vw,3.25rem)]
+                  lg:leading-[1.1] lg:tracking-[-0.06em]
                 "
                 style={{ color: PANEL.dim }}
               >
@@ -232,10 +233,10 @@ export function HeroSection() {
               </h1>
 
               <p
-                className="body-1 line-clamp-3 max-w-[46ch] text-pretty sm:line-clamp-none"
-                style={{ color: PANEL.muted }}
-              >
-                {t.hero.subtitle}
+                  className="body-1 max-w-[46ch] text-pretty max-sm:text-[1.0625rem]"
+                  style={{ color: PANEL.muted }}
+                >
+              {t.hero.subtitle}
               </p>
             </div>
 
