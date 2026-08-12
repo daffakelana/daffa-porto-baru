@@ -38,7 +38,7 @@ export function FeaturedWork({ data }: FeaturedWorkProps) {
   return (
     <section className="w-full">
       {/* Pembuka */}
-      <div className="mx-auto flex max-w-[1200px] flex-col gap-6 px-6 py-20 md:px-10 md:py-32">
+      <div className="mx-auto flex max-w-[1200px] flex-col gap-6 px-2 py-20 md:px-10 md:py-32">
         <h2 className="display-1 max-w-[900px] text-balance">
           {intro.headline}
         </h2>

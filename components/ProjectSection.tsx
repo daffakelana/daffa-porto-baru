@@ -24,11 +24,11 @@ const FULL_BLEED = "relative left-1/2 ml-[-50vw] w-screen";
    & dark mode. Nanti bisa jadi kolom `projects.theme`. */
 export const SECTION_THEMES = [
   /* Terang — turunan --background-color-default (#f8f8f8) */
-  { bg: "#F2F2F0", text: "#151515", muted: "rgb(21 21 21 / 70%)", hairline: "rgb(21 21 21 / 14%)" },
+  { bg: "#F8F8F8", text: "#151515", muted: "rgb(21 21 21 / 70%)", hairline: "rgb(21 21 21 / 14%)" },
   /* Gelap — memakai netral dark mode (#151515 / #EEEFE9) */
   { bg: "#151515", text: "#EEEFE9", muted: "rgb(238 239 233 / 70%)", hairline: "rgb(238 239 233 / 16%)" },
   /* Sedang — turunan --divider-color (#D0D1C9) */
-  { bg: "#E3E4DE", text: "#151515", muted: "rgb(21 21 21 / 70%)", hairline: "rgb(21 21 21 / 14%)" },
+  { bg: "#F8F8F8", text: "#151515", muted: "rgb(21 21 21 / 70%)", hairline: "rgb(21 21 21 / 14%)" },
 ] as const;
 
 const META_LABELS = {
@@ -149,7 +149,7 @@ export function ProjectSection({
             src={image}
             alt={title}
             href={href}
-            className="rounded-2xl md:rounded-3xl"
+            className=""
           />
         )}
       </div>
@@ -174,7 +174,7 @@ function ProjectImage({
       alt={alt}
       loading="lazy"
       decoding="async"
-      className="block h-auto w-full transition-transform duration-500 ease-out group-hover:scale-[1.02] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+      className="block h-auto w-full transition-transform duration-500 ease-out motion-reduce:transition-none motion-reduce:group-hover:scale-100"
     />
   );
 

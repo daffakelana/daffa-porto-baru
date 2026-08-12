@@ -23,6 +23,7 @@ export interface HomepageProject {
   sort_order: number | null;
 
   cover: HomepageCover | null;
+  
 }
 
 export interface HomepageCollection {

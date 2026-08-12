@@ -11,11 +11,14 @@ import { useLanguage } from "@/components/LanguageProvider";
    belum ada di i18n, dan path foto. Nanti tinggal dipindah ke
    site_settings → RPC → mapper → props tanpa ubah markup.
 
-   TINGGI: dikendalikan oleh grid, BUKAN oleh panel.
-   - mobile : 1 kolom, 2 baris → teks (1fr) + gambar (IMAGE_ROW)
-   - desktop: 2 kolom, tinggi mengikuti viewport dikurangi navbar
-   Panel kiri memakai min-h-0 + flex-1 supaya isinya tidak pernah
-   meluber keluar area hitam.
+   TINGGI: dipegang oleh masing-masing panel, BUKAN oleh grid.
+   - mobile : 1 kolom — panel gelap minimal satu layar penuh
+              (min-h), gambar mengalir di bawahnya setinggi
+              IMAGE_ROW.
+   - desktop: 2 kolom, dua-duanya setinggi viewport dikurangi
+              navbar.
+   Panel kiri memakai min-h-0 + flex-1 di dalamnya supaya isinya
+   tidak pernah meluber keluar area gelap.
    ========================================================== */
 
 /* Breakout dari container max-width di page.tsx.
@@ -26,8 +29,9 @@ const FULL_BLEED = "relative left-1/2 ml-[-50vw] w-screen";
 /* Tinggi navbar fixed (py-2 + logo 32px). */
 const NAV_H = 48;
 
-/* Porsi tinggi untuk foto di mobile. Perbesar kalau mau foto
-   lebih dominan; teks otomatis menyesuaikan sisa ruangnya. */
+/* Tinggi foto di mobile. Sekarang berdiri sendiri — tidak lagi
+   berebut ruang dengan teks, jadi bebas dibesarkan. Mau pakai
+   rasio? ganti h-[var(--image-row)] di bawah dengan aspect-[4/3]. */
 const IMAGE_ROW = "32svh";
 
 const LINKS = {
@@ -91,12 +95,13 @@ const WORD_CONFIG: Record<HeroWordKey, { color: string; image: string }> = {
   },
 };
 
-// di dalam HeroSection(), setelah wordProps
 const scrollToWork = () => {
   const el = document.getElementById("work-section");
   if (!el) return;
 
-  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const reduceMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)",
+  ).matches;
   el.scrollIntoView({
     behavior: reduceMotion ? "auto" : "smooth",
     block: "start",
@@ -154,20 +159,18 @@ export function HeroSection() {
         } as React.CSSProperties
       }
     >
-      <div
-        className="
-          grid h-[calc(100svh-var(--nav-h))] grid-cols-1
-          grid-rows-[minmax(0,1fr)_var(--image-row)]
-          lg:h-[calc(100svh-var(--nav-h))] lg:grid-cols-2 lg:grid-rows-1
-        "
-      >
+      {/* Grid tidak lagi memaksa tinggi — tiap kolom mengatur dirinya. */}
+      <div className="grid grid-cols-1 lg:grid-cols-2">
         {/* ============================================
-            KIRI — pesan utama
+            KIRI — pesan utama.
+            Mobile: min-h satu layar (boleh memanjang kalau
+            teksnya panjang). Desktop: pas satu layar.
         ============================================ */}
         <div
           className="
-            order-1 flex min-h-0 flex-col gap-5 overflow-hidden
-            px-5 py-6 sm:px-8 md:px-12 lg:gap-10 lg:px-16 lg:py-14
+            order-1 flex min-h-[calc(100svh-var(--nav-h))] flex-col gap-5
+            overflow-hidden px-5 py-6 sm:px-8 md:px-12
+            lg:h-[calc(100svh-var(--nav-h))] lg:min-h-0 lg:gap-10 lg:px-16 lg:py-14
           "
           style={{ backgroundColor: PANEL.bg, color: PANEL.text }}
         >
@@ -236,8 +239,8 @@ export function HeroSection() {
               </p>
             </div>
 
-            <a
-              // href={LINKS.work}
+            <button
+              type="button"
               onClick={scrollToWork}
               className="
                 label-2 inline-flex w-fit items-center justify-center rounded-full
@@ -252,7 +255,7 @@ export function HeroSection() {
               }}
             >
               {t.hero.cta}
-            </a>
+            </button>
           </div>
 
           {/* Kaki panel — tautan sekunder */}
@@ -268,7 +271,10 @@ export function HeroSection() {
             jadi tidak ada kedipan saat gambar berganti.
         ============================================ */}
         <div
-          className="order-2 relative min-h-0 w-full overflow-hidden lg:h-full"
+          className="
+            order-2 relative w-full overflow-hidden
+            h-[var(--image-row)] lg:h-[calc(100svh-var(--nav-h))]
+          "
           style={{ backgroundColor: "var(--background-color-default)" }}
         >
           {HERO_WORDS.map((word) => {
