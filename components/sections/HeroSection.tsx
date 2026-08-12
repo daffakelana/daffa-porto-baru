@@ -32,7 +32,7 @@ const NAV_H = 48;
 /* Tinggi foto di mobile. Sekarang berdiri sendiri — tidak lagi
    berebut ruang dengan teks, jadi bebas dibesarkan. Mau pakai
    rasio? ganti h-[var(--image-row)] di bawah dengan aspect-[4/3]. */
-const IMAGE_ROW = "32svh";
+const IMAGE_ROW = "60svh";
 
 const LINKS = {
   work: "#work-section",
@@ -274,7 +274,7 @@ export function HeroSection() {
         <div
           className="
             order-2 relative w-full overflow-hidden
-            h-[var(--image-row)] lg:h-[calc(100svh-var(--nav-h))]
+            aspect-[4/5] lg:aspect-auto lg:h-[calc(100svh-var(--nav-h))]
           "
           style={{ backgroundColor: "var(--background-color-default)" }}
         >
