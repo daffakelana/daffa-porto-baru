@@ -8,6 +8,7 @@ export interface Translation {
     home: string;
     resume: string;
     email: string;
+    linkedin: string;
     creativeSpace: string;
     blog: string;
   };
@@ -69,6 +70,7 @@ export const translations: Record<Language, Translation> = {
       home: "Home",
       resume: "Resume",
       email: "Email",
+      linkedin: "LinkedIn",
       creativeSpace: "Creative Space",
       blog: "Blog",
     },
@@ -84,7 +86,7 @@ export const translations: Record<Language, Translation> = {
       blog: "Blog",
     },
     hero: {
-      badge: "Daffa Putra, User Interface Designer",
+      badge: "",
       headingIntro: "Helping brands and businesses design",
       landingPages: "landing pages",
       webApps: "web apps",
@@ -133,6 +135,7 @@ export const translations: Record<Language, Translation> = {
       home: "Beranda",
       resume: "Resume",
       email: "Email",
+      linkedin: "LinkedIn",
       creativeSpace: "Ruang Kreatif",
       blog: "Blog",
     },

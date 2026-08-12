@@ -58,7 +58,13 @@ const RASTER = /\.(png|jpe?g)(\?|$)/i;
 export function pickOgImage(data: ProjectDetailResponse) {
   for (const section of data.sections) {
     for (const block of section.blocks) {
+      if (block.type !== "image") continue;
       const m = block.media;
+      console.log("KANDIDAT:", {
+        url: m?.public_url,
+        width: m?.width,
+        height: m?.height,
+      });
       if (block.type !== "image" || !m?.public_url) continue;
       if (!RASTER.test(m.public_url)) continue;          // buang SVG
       if (!m.width || !m.height) continue;                // dimensi tak diketahui

@@ -74,15 +74,17 @@ export default function Navbar() {
               <div className="flex items-center gap-0.5">
                 <NavItem href="/">{t.nav.home}</NavItem>
                 <NavItem href="/resume">{t.nav.resume}</NavItem>
-                <NavItem href="mailto:daffaputrapratamaa@gmail.com">{t.nav.email}</NavItem>
+                {/* <NavItem href="mailto:daffaerpan@gmail.com">{t.nav.email}</NavItem> */}
+                <NavItem target="blank" href="https://www.linkedin.com/in/daffa-putra-p-7976b2283/?isSelfProfile=false">{t.nav.linkedin}</NavItem>
               </div>
             </div>
 
             {/* Right Section */}
             <div className="flex items-center gap-2">
               <div className="flex items-center gap-0.5">
-                <NavItem href="/creative-space">{t.nav.creativeSpace}</NavItem>
-                <NavItem href="/blog">{t.nav.blog}</NavItem>
+                <NavItem href="mailto:daffaerpan@gmail.com">daffaerpan@gmail.com</NavItem>
+                {/* <NavItem href="https://layers.to/daffadarakelana4kjg3ll60n5">{t.nav.creativeSpace}</NavItem> */}
+                {/* <NavItem href="/blog">{t.nav.blog}</NavItem> */}
               </div>
               <Divider />
               <DropdownMenu>

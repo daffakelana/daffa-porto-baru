@@ -10,6 +10,12 @@ import { useLanguage } from "@/components/LanguageProvider";
    Yang masih hardcode di file ini: tautan sekunder, teks yang
    belum ada di i18n, dan path foto. Nanti tinggal dipindah ke
    site_settings → RPC → mapper → props tanpa ubah markup.
+
+   TINGGI: dikendalikan oleh grid, BUKAN oleh panel.
+   - mobile : 1 kolom, 2 baris → teks (1fr) + gambar (IMAGE_ROW)
+   - desktop: 2 kolom, tinggi mengikuti viewport dikurangi navbar
+   Panel kiri memakai min-h-0 + flex-1 supaya isinya tidak pernah
+   meluber keluar area hitam.
    ========================================================== */
 
 /* Breakout dari container max-width di page.tsx.
@@ -20,9 +26,13 @@ const FULL_BLEED = "relative left-1/2 ml-[-50vw] w-screen";
 /* Tinggi navbar fixed (py-2 + logo 32px). */
 const NAV_H = 48;
 
+/* Porsi tinggi untuk foto di mobile. Perbesar kalau mau foto
+   lebih dominan; teks otomatis menyesuaikan sisa ruangnya. */
+const IMAGE_ROW = "32svh";
+
 const LINKS = {
   work: "#work-section",
-  creativeSpace: "https://github.com/",
+  creativeSpace: "https://layers.to/daffadarakelana4kjg3ll60n5",
 };
 
 /* Teks yang belum ada di lib/i18n.ts */
@@ -30,13 +40,13 @@ const EXTRA = {
   en: {
     status: "Open for new projects",
     findMe: "Find my Design Collection on",
-    creativeSpace: "Creative Space",
+    creativeSpace: "Layers.to",
     portraitAlt: "Portrait of Daffa Putra Pratama",
   },
   id: {
     status: "Terbuka untuk Projek Baru",
     findMe: "Kunjungi koleksi design di",
-    creativeSpace: "Creative Space",
+    creativeSpace: "Layers.to",
     portraitAlt: "Potret Daffa Putra Pratama",
   },
 } as const;
@@ -81,6 +91,18 @@ const WORD_CONFIG: Record<HeroWordKey, { color: string; image: string }> = {
   },
 };
 
+// di dalam HeroSection(), setelah wordProps
+const scrollToWork = () => {
+  const el = document.getElementById("work-section");
+  if (!el) return;
+
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  el.scrollIntoView({
+    behavior: reduceMotion ? "auto" : "smooth",
+    block: "start",
+  });
+};
+
 export function HeroSection() {
   const { language, t } = useLanguage();
   const x = EXTRA[language] ?? EXTRA.en;
@@ -106,7 +128,7 @@ export function HeroSection() {
       setPaused(true);
     },
     onMouseLeave: () => setPaused(false),
-    className: `cursor-default transition-colors duration-300 ${
+    className: `cursor-pointer transition-colors duration-300 ${
       ENABLE_WORD_CYCLE && activeWord === word ? "underline" : ""
     }`,
     style: {
@@ -123,22 +145,34 @@ export function HeroSection() {
     <section
       id="hero-section"
       aria-labelledby="hero-heading"
-      className={FULL_BLEED}
-      style={{ marginTop: NAV_H }}
+      className={`${FULL_BLEED} overflow-hidden`}
+      style={
+        {
+          marginTop: NAV_H,
+          "--nav-h": `${NAV_H}px`,
+          "--image-row": IMAGE_ROW,
+        } as React.CSSProperties
+      }
     >
       <div
-        className="grid grid-cols-1 lg:grid-cols-2"
-        style={{ minHeight: `calc(100svh - ${NAV_H}px)` }}
+        className="
+          grid h-[calc(100svh-var(--nav-h))] grid-cols-1
+          grid-rows-[minmax(0,1fr)_var(--image-row)]
+          lg:h-[calc(100svh-var(--nav-h))] lg:grid-cols-2 lg:grid-rows-1
+        "
       >
         {/* ============================================
             KIRI — pesan utama
         ============================================ */}
         <div
-          className="order-1 flex flex-col gap-12 px-6 py-12 md:px-12 lg:px-16 lg:py-14 h-screen"
+          className="
+            order-1 flex min-h-0 flex-col gap-5 overflow-hidden
+            px-5 py-6 sm:px-8 md:px-12 lg:gap-10 lg:px-16 lg:py-14
+          "
           style={{ backgroundColor: PANEL.bg, color: PANEL.text }}
         >
           {/* Status ketersediaan + peran */}
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex shrink-0 flex-wrap items-center gap-2">
             <p
               className="label-3 inline-flex w-fit items-center gap-2 rounded-full px-3 py-1.5"
               style={{
@@ -163,28 +197,30 @@ export function HeroSection() {
 
             <p
               className="label-2 inline-flex w-fit items-center gap-2 rounded-full py-1.5"
-              style={{
-                border: ` ${PANEL.hairline}`,
-                color: PANEL.muted,
-              }}
+              style={{ color: PANEL.muted }}
             >
-              {t.hero.badge}
-              <img src="/images/indonesia.svg" alt="" className="h-3.5 w-auto" />
+              {/* {t.hero.badge} */}
+              {/* <img src="/images/indonesia.svg" alt="" className="h-3.5 w-auto" /> */}
             </p>
           </div>
 
           {/* Judul + subjudul + CTA */}
-          <div className="flex flex-1 flex-col justify-center gap-8">
-            <div className="flex flex-col gap-5">
+          <div className="flex min-h-0 flex-1 flex-col justify-center gap-5 lg:gap-8">
+            <div className="flex flex-col gap-4 lg:gap-5">
               <h1
                 id="hero-heading"
-                className="max-w-[20ch] text-pretty font-normal display-1 md:display-2 lg:text-[clamp(2rem,3.6vw,3.25rem)] leading-[1.1] md:tracking-[-0.06em]!"
+                className="
+                  max-w-[20ch] text-pretty font-normal
+                  text-[clamp(1.5rem,6.2vw,2.25rem)]
+                  leading-[1.12] tracking-[-0.04em]
+                  lg:text-[clamp(2rem,3.6vw,3.25rem)] lg:leading-[1.1] lg:tracking-[-0.06em]
+                "
                 style={{ color: PANEL.dim }}
               >
                 {t.hero.headingIntro}{" "}
-                <span {...wordProps("landingPages")} className="cursor-pointer">{t.hero.landingPages}</span>
-                , <span {...wordProps("webApps")} className="cursor-pointer">{t.hero.webApps}</span>,{" "}
-                <span {...wordProps("mobileApps")} className="cursor-pointer">{t.hero.mobileApps}</span>,{" "}
+                <span {...wordProps("landingPages")}>{t.hero.landingPages}</span>
+                , <span {...wordProps("webApps")}>{t.hero.webApps}</span>,{" "}
+                <span {...wordProps("mobileApps")}>{t.hero.mobileApps}</span>,{" "}
                 {t.hero.and}{" "}
                 <span {...wordProps("creativeDesign")}>
                   {t.hero.creativeDesign}
@@ -193,7 +229,7 @@ export function HeroSection() {
               </h1>
 
               <p
-                className="body-1 max-w-[46ch] text-pretty"
+                className="body-1 line-clamp-3 max-w-[46ch] text-pretty sm:line-clamp-none"
                 style={{ color: PANEL.muted }}
               >
                 {t.hero.subtitle}
@@ -201,8 +237,14 @@ export function HeroSection() {
             </div>
 
             <a
-              href={LINKS.work}
-              className="label-2 inline-flex w-fit items-center justify-center rounded-full px-7 py-4 transition-transform duration-200 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-3"
+              // href={LINKS.work}
+              onClick={scrollToWork}
+              className="
+                label-2 inline-flex w-fit items-center justify-center rounded-full
+                px-6 py-3 transition-transform duration-200
+                hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-3
+                lg:px-7 lg:py-4
+              "
               style={{
                 backgroundColor: PANEL.text,
                 color: PANEL.bg,
@@ -214,7 +256,7 @@ export function HeroSection() {
           </div>
 
           {/* Kaki panel — tautan sekunder */}
-          <p className="label-2" style={{ color: PANEL.muted }}>
+          <p className="label-2 shrink-0" style={{ color: PANEL.muted }}>
             {x.findMe}{" "}
             <HeroLink href={LINKS.creativeSpace}>{x.creativeSpace}</HeroLink>
           </p>
@@ -226,7 +268,7 @@ export function HeroSection() {
             jadi tidak ada kedipan saat gambar berganti.
         ============================================ */}
         <div
-          className="order-2 relative aspect-[4/5] w-full overflow-hidden sm:aspect-[16/10] lg:aspect-auto lg:h-full"
+          className="order-2 relative min-h-0 w-full overflow-hidden lg:h-full"
           style={{ backgroundColor: "var(--background-color-default)" }}
         >
           {HERO_WORDS.map((word) => {

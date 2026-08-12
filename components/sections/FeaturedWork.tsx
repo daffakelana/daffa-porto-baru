@@ -36,7 +36,7 @@ export function FeaturedWork({ data }: FeaturedWorkProps) {
   if (cards.length === 0) return null;
 
   return (
-    <section id="work-section" className="w-full">
+    <section className="w-full">
       {/* Pembuka */}
       <div className="mx-auto flex max-w-[1200px] flex-col gap-6 px-6 py-20 md:px-10 md:py-32">
         <h2 className="display-1 max-w-[900px] text-balance">
@@ -48,20 +48,22 @@ export function FeaturedWork({ data }: FeaturedWorkProps) {
       </div>
 
       {/* Daftar proyek — mengalir normal, tanpa stacking */}
-      {cards.map((card, index) => (
-        <ProjectSection
-          key={card.id}
-          index={index}
-          company={card.company}
-          type={card.type}
-          year={card.year}
-          title={card.title}
-          description={card.description}
-          image={card.image}
-          href={card.href}
-          readMoreLabel={t.work.readMore}
-        />
-      ))}
+      <div id="work-section">
+        {cards.map((card, index) => (
+          <ProjectSection
+            key={card.id}
+            index={index}
+            company={card.company}
+            type={card.type}
+            year={card.year}
+            title={card.title}
+            description={card.description}
+            image={card.image}
+            href={card.href}
+            readMoreLabel={t.work.readMore}
+          />
+        ))}
+      </div>
     </section>
   );
 }

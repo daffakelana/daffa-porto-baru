@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const image = pickOgImage(data);
   const url = `/work/${project.slug}`;
   const cover = pickOgImage(data); // sudah difilter raster
-
+  console.log("COVER:", cover);
   return {
     title,
     description,
