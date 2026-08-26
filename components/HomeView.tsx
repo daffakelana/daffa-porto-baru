@@ -7,6 +7,7 @@ import { FeaturedWork } from "@/components/sections/FeaturedWork";
 import { useLanguage } from "@/components/LanguageProvider";
 import { mapCollectionIntro } from "@/lib/homepage";
 import type { HomepageResponse } from "@/lib/types/homepage";
+import { CTASection } from "./CTASection";
 
 interface HomeViewProps {
   data: HomepageResponse;
@@ -43,6 +44,9 @@ export function HomeView({ data }: HomeViewProps) {
       )} */}
 
       <FeaturedWork data={data} />
+      </div>
+      <div className="mx-auto w-full md:px-0">
+        <CTASection />
       </div>
     </main>
   );

@@ -167,12 +167,13 @@ export function HeroSection() {
             teksnya panjang). Desktop: pas satu layar.
         ============================================ */}
         <div
-          className="
-            order-1 flex min-h-[calc(100svh-var(--nav-h))] flex-col gap-5
-            overflow-hidden px-5 py-6 sm:px-8 md:px-12
-            lg:h-[calc(100svh-var(--nav-h))] lg:min-h-0 lg:gap-10 lg:px-16 lg:py-14
-          "
-          style={{ backgroundColor: PANEL.bg, color: PANEL.text }}
+            className="
+              order-1 flex min-h-[calc(100svh-var(--nav-h))] flex-col gap-5
+              px-5 py-6 sm:px-8 md:px-12
+              lg:gap-8 lg:px-10 lg:py-12
+              xl:gap-10 xl:px-16 xl:py-14
+            "
+            style={{ backgroundColor: PANEL.bg, color: PANEL.text }}
         >
           {/* Status ketersediaan + peran */}
           <div className="flex shrink-0 flex-wrap items-center gap-2">
@@ -210,14 +211,15 @@ export function HeroSection() {
           {/* Judul + subjudul + CTA */}
           <div className="flex min-h-0 flex-1 flex-col justify-center gap-5 lg:gap-8">
             <div className="flex flex-col gap-4 lg:gap-5">
-              <h1
+             <h1
                 id="hero-heading"
                 className="
                   max-w-[16ch] text-pretty font-normal
                   text-[clamp(2rem,8.5vw,2.75rem)]
                   leading-[1.08] tracking-[-0.03em]
-                  lg:max-w-[20ch] lg:text-[clamp(2rem,3.6vw,3.25rem)]
-                  lg:leading-[1.1] lg:tracking-[-0.06em]
+                  lg:max-w-[18ch] lg:text-[clamp(1.875rem,2.9vw,3rem)]
+                  lg:leading-[1.12] lg:tracking-[-0.04em]
+                  xl:max-w-[20ch]
                 "
                 style={{ color: PANEL.dim }}
               >

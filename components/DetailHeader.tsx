@@ -57,9 +57,11 @@ function Badge({ label, icon: Icon, iconColor }: MetaBadge) {
 export function DetailHeader({ title, meta, actions, className }: DetailHeaderProps) {
   return (
     <header className={cn("flex w-full flex-col gap-8", className)}>
-      <div className="flex items-start justify-between gap-4">
+      <div className="flex items-start justify-between gap-4 flex-col">
         <h1 className="display-2 text-[var(--text-color-default)]">{title}</h1>
-        {actions}
+        <div>
+          {actions}
+        </div>
       </div>
       <dl
         className="overflow-hidden rounded-lg border"
