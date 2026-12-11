@@ -23,6 +23,10 @@ export interface HomepageProject {
   sort_order: number | null;
 
   cover: HomepageCover | null;
+  role_en: string | null;
+  role_id: string | null;
+  website_url: string | null;
+  case_study_in_progress: boolean;
   
 }
 

@@ -9,6 +9,8 @@ type ProjectValues = {
   title_en?: string | null;
   title_id?: string | null;
   company?: string | null;
+  website_url?: string | null;
+  case_study_in_progress?: boolean;
   year?: number | null;
   type_en?: string | null;
   type_id?: string | null;
@@ -90,6 +92,7 @@ export function ProjectForm({ action, initial, submitLabel }: ProjectFormProps) 
         <Field label="Judul (ID)" name="title_id" defaultValue={initial?.title_id} />
         <Field label="Slug (kosong = auto)" name="slug" defaultValue={initial?.slug} />
         <Field label="Company" name="company" defaultValue={initial?.company} />
+        <Field label="URL website proyek" name="website_url" type="url" defaultValue={initial?.website_url} />
         <Field label="Type (EN)" name="type_en" defaultValue={initial?.type_en} />
         <Field label="Type (ID)" name="type_id" defaultValue={initial?.type_id} />
         <Field label="Tahun" name="year" type="number" defaultValue={initial?.year} />
@@ -100,6 +103,10 @@ export function ProjectForm({ action, initial, submitLabel }: ProjectFormProps) 
       <TextArea label="Deskripsi (ID)" name="description_id" defaultValue={initial?.description_id} />
 
       <div className="flex flex-wrap items-center gap-6">
+        <label className="flex items-center gap-2 pt-6">
+          <input type="checkbox" name="case_study_in_progress" defaultChecked={initial?.case_study_in_progress} />
+          <span className="body-1 text-[var(--text-color-default)]">Studi kasus sedang disusun</span>
+        </label>
         <label className="flex flex-col gap-1.5">
           <span className={labelClass}>Status</span>
           <select

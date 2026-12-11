@@ -9,6 +9,7 @@ const RESERVED_SLUGS = new Set([
   "coming-soon",
   "api",
   "images",
+  "media",
   "fonts",
   "favicon.ico",
   "_next",

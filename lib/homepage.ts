@@ -1,4 +1,4 @@
-import type { Language } from "@/lib/i18n";
+import { translations, type Language } from "@/lib/i18n";
 import type {
   HomepageCollection,
   HomepageProject,
@@ -13,6 +13,8 @@ export interface ProjectCardData {
   title: string;
   description: string;
   image?: string;
+  role: string | null;
+  linkLabel: string;
   href: string;
 }
 
@@ -45,6 +47,7 @@ export function mapProjectCards(
   data: HomepageResponse,
   language: Language,
 ): ProjectCardData[] {
+  const labels = translations[language].work;
   return [...data.projects].sort(byOrder).map((project) => ({
     id: project.id,
     company: project.company ?? "",
@@ -53,7 +56,10 @@ export function mapProjectCards(
     title: projectTitle(project, language),
     description: projectDescription(project, language),
     image: project.cover?.public_url,
-    href: `/work/${project.slug}`,
+    role: language === "id" ? project.role_id ?? project.role_en : project.role_en,
+    href: project.website_url ?? `/work/${project.slug}`,
+    linkLabel: project.website_url ? labels.goToWebsite
+      : project.case_study_in_progress ? labels.caseStudyInProgress : labels.readMore,
   }));
 }
 

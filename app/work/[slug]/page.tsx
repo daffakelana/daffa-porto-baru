@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 
 import { getProject } from "@/lib/api/project";
 import { pickOgImage } from "@/lib/project-detail";
 import { ProjectDetailView } from "@/components/ProjectDetailView";
+import { StatusPage } from "@/components/StatusPage";
 
 export const dynamic = "force-dynamic";
 
@@ -20,10 +21,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { project } = data;
   const title = `${project.title_en} — Daffa Putra Pratama`;
   const description = project.description_en ?? undefined;
-  const image = pickOgImage(data);
   const url = `/work/${project.slug}`;
-  const cover = pickOgImage(data); // sudah difilter raster
-  console.log("COVER:", cover);
+  const cover = pickOgImage(data);
   return {
     title,
     description,
@@ -49,6 +48,11 @@ export default async function WorkDetailPage({ params }: Props) {
 
   const data = await getProject(slug);
   if (!data?.project) notFound();
+
+  if (data.project.website_url) redirect(data.project.website_url);
+  if (data.project.case_study_in_progress) {
+    return <main><StatusPage variant="in-progress" /></main>;
+  }
 
   return <ProjectDetailView data={data} />;
 }

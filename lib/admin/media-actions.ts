@@ -8,7 +8,6 @@ import {
   uploadMedia,
   updateMediaAlt,
   deleteMedia,
-  isMediaInUse,
 } from "@/lib/admin/media";
 
 const MAX_BYTES = 8 * 1024 * 1024; // 8 MB
@@ -85,13 +84,6 @@ export async function deleteMediaAction(fd: FormData): Promise<void> {
   await requireAdmin();
   const id = String(fd.get("id") ?? "");
   if (!id) return;
-
-  // Cegah hapus media yang masih dipakai — kalau tidak, gambar jadi rusak.
-  if (await isMediaInUse(id)) {
-    // Tidak melempar; halaman punya varian pesan lewat query param.
-    revalidatePath("/admin/media");
-    return;
-  }
 
   await deleteMedia(id);
   revalidatePath("/admin/media");

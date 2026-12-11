@@ -4,16 +4,21 @@ import Link from "next/link";
 import { Button } from "@/components/Button";
 import { useLanguage } from "@/components/LanguageProvider";
 
-type StatusVariant = "not-found" | "coming-soon";
+type StatusVariant = "not-found" | "coming-soon" | "in-progress";
 
 const illustration: Record<StatusVariant, string> = {
   "not-found": "/images/illust-not-found.svg",
   "coming-soon": "/images/illust-coming-soon.svg",
+  "in-progress": "/images/illust-coming-soon.svg",
 };
 
 export function StatusPage({ variant }: { variant: StatusVariant }) {
   const { t } = useLanguage();
-  const content = variant === "not-found" ? t.status.notFound : t.status.comingSoon;
+  const content = {
+    "not-found": t.status.notFound,
+    "coming-soon": t.status.comingSoon,
+    "in-progress": t.status.inProgress,
+  }[variant];
 
   return (
     <section className="flex flex-1  pt flex-col w-full h-screen items-center justify-center gap-8 px-6 py-24 text-center bg-(--background-color-white)">

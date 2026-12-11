@@ -13,6 +13,7 @@ import {
   RESUME_FILE,
   RESUME_LABELS,
   RESUME_PROFILE,
+  RESUME_SKILLS,
   RESUME_SECTIONS,
   type ResumeEntry,
   type ResumeSection,
@@ -49,26 +50,16 @@ function Entry({
     <article className="flex flex-col gap-3">
       <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
         <h3 className="headline-2 text-[var(--text-color-default)]">
-          {entry.organization}
+          {typeof entry.title === "string" ? entry.title : pick(entry.title, language)}
         </h3>
-        <span className="label-3 shrink-0 text-[var(--text-color-tertiary)]">
-          {pick(entry.period, language)}
-        </span>
-      </div>
-
-      <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-        <span className="label-2 text-[var(--primary-base)]">
-          {pick(entry.role, language)}
-        </span>
-        {entry.location && (
-          <>
-            <span className="label-3 text-[var(--text-color-tertiary)]">•</span>
-            <span className="label-3 text-[var(--text-color-tertiary)]">
-              {entry.location}
-            </span>
-          </>
+        {entry.period && (
+          <span className="label-3 shrink-0 text-[var(--text-color-tertiary)]">
+            {pick(entry.period, language)}
+          </span>
         )}
       </div>
+
+      <p className="label-2 text-[var(--primary-base)]">{pick(entry.role, language)}</p>
 
       {entry.bullets && entry.bullets.length > 0 && (
         <ul className="flex flex-col gap-2">
@@ -79,7 +70,11 @@ function Entry({
                 className="mt-[9px] size-[3px] shrink-0 rounded-full bg-[var(--text-color-tertiary)]"
               />
               <span className="body-2 text-[var(--text-color-secondary)]">
-                {pick(bullet, language)}
+                {bullet.href ? (
+                  <a href={bullet.href} className="underline underline-offset-4 hover:text-[var(--primary-base)]">
+                    {pick(bullet, language)}
+                  </a>
+                ) : pick(bullet, language)}
               </span>
             </li>
           ))}
@@ -126,6 +121,9 @@ export function ResumeView() {
             <h1 className="display-2 text-[var(--text-color-default)]">
               {RESUME_PROFILE.name}
             </h1>
+            <p className="label-1 text-[var(--text-color-default)]">
+              {RESUME_PROFILE.headline} · {RESUME_PROFILE.location}
+            </p>
             <p className="body-1 text-[var(--text-color-secondary)]">
               {pick(RESUME_PROFILE.summary, language)}
             </p>
@@ -141,7 +139,7 @@ export function ResumeView() {
               {RESUME_PROFILE.email}
             </a>
             <a
-              href={`tel:${RESUME_PROFILE.phone}`}
+              href={`tel:${RESUME_PROFILE.phone.replace(/[\s-]/g, "")}`}
               className="inline-flex items-center gap-1.5 label-3 text-[var(--text-color-default)] transition-colors hover:text-[var(--primary-base)]"
             >
               <Phone size={14} color="var(--primary-base)" />
@@ -181,6 +179,19 @@ export function ResumeView() {
 
         {/* Sections */}
         <div className="flex flex-col gap-12">
+          <section id="skills" className="flex flex-col gap-6 scroll-mt-28">
+            <h2 className="headline-2-5 text-[var(--text-color-tertiary)]">
+              {pick(RESUME_LABELS.skills, language)}
+            </h2>
+            <dl className="grid gap-4">
+              {RESUME_SKILLS.map(skill => (
+                <div key={skill.title.en}>
+                  <dt className="label-2 text-[var(--text-color-default)]">{pick(skill.title, language)}</dt>
+                  <dd className="body-2 text-[var(--text-color-secondary)]">{pick(skill.detail, language)}</dd>
+                </div>
+              ))}
+            </dl>
+          </section>
           {RESUME_SECTIONS.map((section) => (
             <Section key={section.id} section={section} language={language} />
           ))}

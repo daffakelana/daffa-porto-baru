@@ -17,18 +17,18 @@ interface FeaturedWorkProps {
 const INTRO = {
   en: {
     headline:
-      "Hai there 👋, I’m Daffa, UI/UX Designer and Developer with 3+ years of experience based on Indonesia, ready to help you design and build digital products.",
+      "Hai there 👋, I’m Daffa, UI Engineer and Frontend Developer with 3+ years of experience based on Indonesia, ready to help you design and build digital products.",
     body: "I work end to end—from the first wireframe to the interface that ships—mostly on web apps, dashboards, and landing pages. Here’s my selection work.",
   },
   id: {
     headline:
-      "Saya UI/UX Designer sekaligus Developer dengan pengalaman 3+ tahun, siap membantu kamu merancang dan membangun produk digital.",
+      "Saya UI Enginner sekaligus Frontend Developer dengan pengalaman 3+ tahun, siap membantu kamu merancang dan membangun produk digital.",
     body: "Saya mengerjakannya dari ujung ke ujung—dari wireframe pertama sampai antarmuka yang siap rilis—terutama untuk aplikasi web, dashboard, dan landing page. Berikut sebagian di antaranya.",
   },
 } as const;
 
 export function FeaturedWork({ data }: FeaturedWorkProps) {
-  const { t, language } = useLanguage();
+  const { language } = useLanguage();
 
   const cards = useMemo(() => mapProjectCards(data, language), [data, language]);
   const intro = INTRO[language] ?? INTRO.en;
@@ -59,8 +59,9 @@ export function FeaturedWork({ data }: FeaturedWorkProps) {
             title={card.title}
             description={card.description}
             image={card.image}
+            role={card.role}
             href={card.href}
-            readMoreLabel={t.work.readMore}
+            linkLabel={card.linkLabel}
           />
         ))}
       </div>

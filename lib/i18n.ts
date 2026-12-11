@@ -30,12 +30,13 @@ export interface Translation {
     webApps: string;
     mobileApps: string;
     and: string;
-    creativeDesign: string;
     subtitle: string;
     cta: string;
   };
   work: {
     readMore: string;
+    goToWebsite: string;
+    caseStudyInProgress: string;
     featured: {
       company: string;
       type: string;
@@ -46,6 +47,10 @@ export interface Translation {
   };
   status: {
     backToHome: string;
+    inProgress: {
+      title: string;
+      description: string;
+    };
     notFound: {
       title: string;
       description: string;
@@ -92,13 +97,14 @@ export const translations: Record<Language, Translation> = {
       webApps: "web apps",
       mobileApps: "mobile apps",
       and: "and",
-      creativeDesign: "creative design",
       subtitle:
         "I’m a UI/UX Designer and Developer with 3+ years of experience, ready to help you design and build digital products.",
       cta: "See My Best Work",
     },
     work: {
       readMore: "Read More",
+      goToWebsite: "Go to website",
+      caseStudyInProgress: "Case study in progress",
       featured: {
         company: "Opticore",
         type: "Web App",
@@ -111,6 +117,10 @@ export const translations: Record<Language, Translation> = {
     },
     status: {
       backToHome: "Back to Home",
+      inProgress: {
+        title: "Case study in progress",
+        description: "I’m writing up the design process for this project.",
+      },
       notFound: {
         title: "Page Not Found",
         description:
@@ -157,13 +167,14 @@ export const translations: Record<Language, Translation> = {
       webApps: "aplikasi web",
       mobileApps: "aplikasi mobile",
       and: "dan",
-      creativeDesign: "desain kreatif",
       subtitle:
         "Menciptakan produk digital yang berpusat pada pengguna—mudah digunakan, rapi secara visual, dan dibuat untuk mencapai tujuan bisnis.",
       cta: "Lihat Karya Terbaik Saya",
     },
     work: {
       readMore: "Selengkapnya",
+      goToWebsite: "Kunjungi situs",
+      caseStudyInProgress: "Studi kasus sedang disusun",
       featured: {
         company: "Opticore",
         type: "Aplikasi Web",
@@ -176,6 +187,10 @@ export const translations: Record<Language, Translation> = {
     },
     status: {
       backToHome: "Kembali ke Beranda",
+      inProgress: {
+        title: "Studi kasus sedang disusun",
+        description: "Saya sedang menulis tentang proses desain proyek ini.",
+      },
       notFound: {
         title: "Halaman Tidak Ditemukan",
         description:

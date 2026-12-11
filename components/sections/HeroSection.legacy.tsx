@@ -4,14 +4,13 @@ import { useEffect, useState } from "react";
 import { Button } from "@/components/Button";
 import { useLanguage } from "@/components/LanguageProvider";
 
-type HeroWordKey = "landingPages" | "webApps" | "mobileApps" | "creativeDesign";
+type HeroWordKey = "landingPages" | "webApps" | "mobileApps";
 
 // Urutan auto-cycle. Ganti `image` per kata saat asetnya sudah siap.
 const HERO_WORDS: HeroWordKey[] = [
   "landingPages",
   "webApps",
   "mobileApps",
-  "creativeDesign",
 ];
 
 const CYCLE_INTERVAL_MS = 2000;
@@ -30,10 +29,6 @@ const heroWordConfig: Record<
   },
   mobileApps: {
     activeClass: "text-violet-700",
-    image: "/images/hero-image.png",
-  },
-  creativeDesign: {
-    activeClass: "text-amber-700",
     image: "/images/hero-image.png",
   },
 };
@@ -96,13 +91,8 @@ export function HeroSection() {
                 </span>
                 ,{" "}
                 <span {...wordProps("webApps")}>{t.hero.webApps}</span>
-                ,{" "}
-                <span {...wordProps("mobileApps")}>{t.hero.mobileApps}</span>
                 , {t.hero.and}{" "}
-                <span {...wordProps("creativeDesign")}>
-                  {t.hero.creativeDesign}
-                </span>
-                .
+                <span {...wordProps("mobileApps")}>{t.hero.mobileApps}</span>.
               </p>
               <p className="body-1 text-[var(--text-color-secondary)] max-w-[482px]">
                 {t.hero.subtitle}

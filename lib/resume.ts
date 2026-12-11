@@ -1,31 +1,14 @@
-// Sumber data resume — HARDCODE (tidak lewat Supabase).
-//
-// Bentuk datanya sengaja dibuat menyerupai response API (punya varian en/id,
-// section → entries → bullets). Jadi kalau suatu saat resume mau ikut masuk ke
-// CMS, cukup bikin RPC + mapper yang menghasilkan bentuk yang sama, dan
-// komponen `ResumeView` tidak perlu diubah sama sekali.
-
 import type { Language } from "@/lib/i18n";
 
-// ======================================================
-//  TYPES
-// ======================================================
-
 export type Localized = Record<Language, string>;
-
-export interface ResumeLink {
-  label: string;
-  href: string;
-}
+export const pick = (value: Localized, language: Language) => value[language];
 
 export interface ResumeEntry {
   id: string;
-  /** Nama institusi / perusahaan / komunitas. */
-  organization: string;
-  location?: string;
+  title: string | Localized;
   role: Localized;
-  period: Localized;
-  bullets?: Localized[];
+  period?: Localized;
+  bullets?: (Localized & { href?: string })[];
 }
 
 export interface ResumeSection {
@@ -34,125 +17,154 @@ export interface ResumeSection {
   entries: ResumeEntry[];
 }
 
-export interface ResumeProfile {
-  name: string;
-  headline: Localized;
-  summary: Localized;
-  email: string;
-  phone: string;
-  links: ResumeLink[];
-}
-
-/** Ambil teks sesuai bahasa aktif. */
-export const pick = (value: Localized, language: Language) => value[language];
-
-// ======================================================
-//  FILE (taruh PDF-nya di `public/files/`)
-// ======================================================
-
 export const RESUME_FILE = {
   href: "/files/resume-daffa.pdf",
-  /** Nama file saat diunduh user. */
-  filename: "Daffa-Putra-Pratama-Resume.pdf",
+  filename: "Daffa-Putra-Pratama-UI-Engineer.pdf",
 };
-
-// ======================================================
-//  LABEL UI KHUSUS HALAMAN INI
-// ======================================================
 
 export const RESUME_LABELS = {
   download: { en: "Download Resume", id: "Unduh Resume" },
-  updated: { en: "Updated August 2026", id: "Diperbarui Agustus 2026" },
+  updated: { en: "Updated December 2026", id: "Diperbarui Desember 2026" },
+  skills: { en: "Skills", id: "Keahlian" },
 } satisfies Record<string, Localized>;
 
-// ======================================================
-//  PROFILE
-// ======================================================
-
-export const RESUME_PROFILE: ResumeProfile = {
+export const RESUME_PROFILE = {
   name: "Daffa Putra Pratama",
-  headline: {
-    en: "UI/UX Designer who also codes",
-    id: "Desainer UI/UX yang juga ngoding",
-  },
+  headline: "UI Engineer",
+  location: "Bandung, Indonesia",
   summary: {
-    en: "UI/UX designer who also codes. I work in UI/UX full-time and picked up frontend development to understand the engineering side of what I design. Along the way I founded Commit, a peer learning community of ~40 students, because I never had a place to ask questions when I started and didn't want others to feel that stuck.",
-    id: "Desainer UI/UX yang juga menulis kode. Saya bekerja penuh waktu di UI/UX dan mempelajari frontend development untuk memahami sisi teknis dari apa yang saya rancang. Di tengah jalan saya mendirikan Commit, komunitas belajar bersama beranggotakan ~40 pelajar, karena dulu saya tidak punya tempat bertanya saat baru memulai dan tidak ingin orang lain merasa sebuntu itu.",
+    en: "I started in UI/UX and have spent more than three years designing and building interfaces. I work with React.js, Next.js, Tailwind CSS, and Node.js. I’ve shipped six product websites and four design systems. I use Claude Code and Codex to prototype ideas, and I’m currently learning the fundamentals of Web3.",
+    id: "Saya memulai karier di UI/UX dan sudah lebih dari tiga tahun merancang serta membangun antarmuka. Saya menggunakan React.js, Next.js, Tailwind CSS, dan Node.js. Saya telah merilis enam situs produk dan empat design system. Saya memakai Claude Code dan Codex untuk mencoba ide lewat prototipe, dan sekarang sedang mempelajari dasar-dasar Web3.",
   },
   email: "daffaerpan@gmail.com",
-  phone: "085156841720",
+  phone: "+62 851-5684-1720",
   links: [
-    {
-      label: "LinkedIn",
-      href: "https://www.linkedin.com/in/daffa-putra-pratama-7976b2283",
-    },
-    {
-      label: "Medium",
-      href: "https://medium.com/@daffaputrapratamaa",
-    },
+    { label: "LinkedIn", href: "https://www.linkedin.com/in/daffa-putra-p-7976b2283" },
   ],
 };
 
-// ======================================================
-//  SECTIONS
-//  Urutan array = urutan tampil di halaman. Tinggal tukar
-//  posisinya kalau mau Work Experience tampil paling atas.
-// ======================================================
+export const RESUME_SKILLS = [
+  {
+    title: { en: "UI engineering", id: "UI engineering" },
+    detail: {
+      en: "React.js, Next.js, Tailwind CSS, server-side rendering (SSR), light and dark themes, component architecture, responsive design.",
+      id: "React.js, Next.js, Tailwind CSS, server-side rendering (SSR), tema terang dan gelap, arsitektur komponen, desain responsif.",
+    },
+  },
+  {
+    title: { en: "Design", id: "Desain" },
+    detail: {
+      en: "Figma, design systems, prototyping, user research, usability testing.",
+      id: "Figma, design system, pembuatan prototipe, riset pengguna, pengujian kebergunaan.",
+    },
+  },
+  {
+    title: { en: "Backend & data", id: "Backend & data" },
+    detail: { en: "Node.js, Supabase.", id: "Node.js, Supabase." },
+  },
+  {
+    title: { en: "AI-assisted development", id: "Pengembangan dengan bantuan AI" },
+    detail: { en: "Claude Code, Codex, Figma AI design agent.", id: "Claude Code, Codex, agen desain Figma AI." },
+  },
+];
 
 export const RESUME_SECTIONS: ResumeSection[] = [
   {
-    id: "education",
-    title: { en: "Education", id: "Pendidikan" },
+    id: "work-experience",
+    title: { en: "Work Experience", id: "Pengalaman Kerja" },
     entries: [
       {
-        id: "upi",
-        organization: "Universitas Pendidikan Indonesia",
-        location: "Jl. Dr. Setiabudhi",
-        role: {
-          en: "Undergraduate, Business Education",
-          id: "S1 Pendidikan Bisnis",
-        },
-        period: { en: "2025 - Present", id: "2025 - Sekarang" },
+        id: "opticore",
+        title: "Opticore",
+        role: { en: "UI/UX Designer & UI Engineer", id: "Desainer UI/UX & UI Engineer" },
+        period: { en: "Oct 2025 – Present", id: "Okt 2025 – Sekarang" },
         bullets: [
           {
-            en: "Pursuing a business background to understand the product I design from a more holistic, commercial angle — not just how it looks and works, but why it matters to the business.",
-            id: "Mengambil latar belakang bisnis untuk memahami produk yang saya rancang dari sudut pandang yang lebih menyeluruh dan komersial — bukan hanya soal tampilan dan cara kerjanya, tapi kenapa itu penting bagi bisnis.",
+            en: "Built three design systems for Opticore’s apps, with more than 100 components in total and support for light and dark themes.",
+            id: "Membangun tiga design system untuk aplikasi Opticore, dengan total lebih dari 100 komponen dan dukungan tema terang dan gelap.",
+          },
+          {
+            en: "Built interactive prototypes with Figma AI, Claude Code, and Codex, then implemented the components in React.",
+            id: "Membuat prototipe interaktif dengan Figma AI, Claude Code, dan Codex, lalu mengimplementasikan komponennya di React.",
+          },
+          {
+            en: "Translated product requirements into layouts for a fleet management platform.",
+            id: "Menerjemahkan kebutuhan produk menjadi rancangan antarmuka untuk platform pengelolaan armada.",
+          },
+          {
+            en: "Designed graphics for product promotions and app marketing.",
+            id: "Merancang aset grafis untuk promosi produk dan pemasaran aplikasi.",
           },
         ],
       },
       {
-        id: "dibimbing",
-        organization: "Dibimbing UI/UX Bootcamp",
-        location: "Online",
-        role: {
-          en: "Six-month intensive bootcamp",
-          id: "Bootcamp intensif enam bulan",
-        },
-        period: { en: "Jan 2025 - Jul 2025", id: "Jan 2025 - Jul 2025" },
+        id: "bengkel-aplikasi-nusantara",
+        title: "PT Bengkel Aplikasi Nusantara",
+        role: { en: "UI/UX Designer & Junior Frontend Developer", id: "Desainer UI/UX & Junior Frontend Developer" },
+        period: { en: "May 2023 – Sep 2025", id: "Mei 2023 – Sep 2025" },
         bullets: [
           {
-            en: "Worked through a full UX project end to end — from defining the problem to delivering a high-fidelity prototype.",
-            id: "Mengerjakan satu proyek UX secara menyeluruh — dari mendefinisikan masalah sampai menghasilkan prototipe high-fidelity.",
+            en: "Shipped six product websites, including company profiles, using React.js, Tailwind CSS, and Node.js. Built four design systems for web and mobile products.",
+            id: "Merilis enam situs produk, termasuk situs profil perusahaan, menggunakan React.js, Tailwind CSS, dan Node.js. Membangun empat design system untuk produk web dan mobile.",
           },
           {
-            en: "Conducted in-depth user research to precisely define and understand core user problems, driving data-informed decisions.",
-            id: "Melakukan riset pengguna mendalam untuk mendefinisikan masalah inti pengguna secara tepat, sehingga keputusan desain berbasis data.",
+            en: "Implemented server-side rendering in a React app to improve page load times and search visibility.",
+            id: "Menerapkan server-side rendering pada aplikasi React untuk mempercepat pemuatan halaman dan meningkatkan visibilitas di mesin pencari.",
           },
           {
-            en: "Designed and prototyped the solution, then tested the flows with users.",
-            id: "Merancang dan memprototipekan solusi, lalu menguji alurnya bersama pengguna.",
+            en: "Built and maintained the frontend and parts of the backend for the company’s web portal.",
+            id: "Membangun dan memelihara frontend serta sebagian backend portal web perusahaan.",
+          },
+          {
+            en: "Helped the team improve its application development process.",
+            id: "Membantu tim memperbaiki proses pengembangan aplikasi.",
           },
         ],
       },
       {
-        id: "smkn2",
-        organization: "SMKN 2 Bandung",
-        location: "Jl. Ciliwung No.4",
-        role: {
-          en: "Vocational High School, Rekayasa Perangkat Lunak",
-          id: "SMK jurusan Rekayasa Perangkat Lunak",
-        },
-        period: { en: "2020 - 2023", id: "2020 - 2023" },
+        id: "kroma",
+        title: "Kroma",
+        role: { en: "UI Engineer & Frontend Developer", id: "UI Engineer & Frontend Developer" },
+        period: { en: "Sep 2025 – Present", id: "Sep 2025 – Sekarang" },
+        bullets: [
+          {
+            en: "Designed and built three client websites in a team of up to five, using Codex and Claude Code during development.",
+            id: "Merancang dan membangun tiga situs klien dalam tim beranggotakan hingga lima orang, dengan bantuan Codex dan Claude Code.",
+          },
+          {
+            en: "Soulframe — a company profile for a photography and videography production house in Bandung.",
+            id: "Soulframe — situs profil rumah produksi fotografi dan videografi di Bandung.",
+            href: "https://soulframe-ph.vercel.app/",
+          },
+          {
+            en: "PIPIW Production — a company profile for a photography and videography team.",
+            id: "PIPIW Production — situs profil tim fotografi dan videografi.",
+            href: "https://pipiw-web-first.netlify.app/",
+          },
+          {
+            en: "Business Ambassador — a university business competition website built with the Business Education study program.",
+            id: "Business Ambassador — situs kompetisi bisnis kampus yang dibangun bersama Program Studi Pendidikan Bisnis.",
+            href: "https://ambassador-be.vercel.app/",
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "projects",
+    title: { en: "Projects", id: "Proyek" },
+    entries: [
+      {
+        id: "portfolio",
+        title: { en: "Personal Portfolio Website", id: "Situs Portofolio Pribadi" },
+        role: { en: "Next.js, originally backed by Supabase", id: "Next.js, awalnya menggunakan Supabase" },
+        bullets: [
+          {
+            en: "I use this portfolio to share my design and development projects and publish case studies.",
+            id: "Saya menggunakan portofolio ini untuk membagikan proyek desain dan pengembangan serta menerbitkan studi kasus.",
+            href: "/",
+          },
+        ],
       },
     ],
   },
@@ -162,85 +174,47 @@ export const RESUME_SECTIONS: ResumeSection[] = [
     entries: [
       {
         id: "commit",
-        organization: "Commit Bandung",
-        role: { en: "Founder & Lead", id: "Pendiri & Ketua" },
-        period: { en: "2022 - Present", id: "2022 - Sekarang" },
+        title: "Commit Bandung",
+        role: { en: "Founder", id: "Pendiri" },
+        period: { en: "2022 – 2025", id: "2022 – 2025" },
         bullets: [
           {
-            en: "Founded and grew a peer learning community of ~40 students in programming and design.",
-            id: "Mendirikan dan menumbuhkan komunitas belajar bersama beranggotakan ~40 pelajar di bidang pemrograman dan desain.",
+            en: "Founded a peer learning community of around 40 students interested in programming and design.",
+            id: "Mendirikan komunitas belajar bersama yang beranggotakan sekitar 40 pelajar di bidang pemrograman dan desain.",
           },
           {
-            en: "Taught UI/UX design to members — from fundamentals to hands-on practice.",
-            id: "Mengajarkan desain UI/UX ke anggota — dari dasar sampai praktik langsung.",
+            en: "Taught UI/UX fundamentals through hands-on practice and guided members through a real design project from start to finish.",
+            id: "Mengajarkan dasar-dasar UI/UX melalui praktik langsung dan mendampingi anggota menyelesaikan proyek desain dari awal hingga akhir.",
           },
           {
-            en: "Guided the community through a real design project, leading the process end to end.",
-            id: "Memandu komunitas menjalankan proyek desain nyata, memimpin prosesnya dari awal sampai akhir.",
-          },
-          {
-            en: "Several members went on to apply what they learned directly in their own jobs — the kind of practical, transferable skill the community was built for.",
-            id: "Beberapa anggota langsung menerapkan apa yang mereka pelajari di pekerjaan masing-masing — keterampilan praktis yang memang jadi tujuan komunitas ini dibangun.",
+            en: "Members went on to apply what they learned to their own projects.",
+            id: "Para anggota kemudian menerapkan apa yang mereka pelajari pada proyek masing-masing.",
           },
         ],
       },
     ],
   },
   {
-    id: "work-experience",
-    title: { en: "Work Experience", id: "Pengalaman Kerja" },
+    id: "education",
+    title: { en: "Education", id: "Pendidikan" },
     entries: [
       {
-        id: "opticore",
-        organization: "Opticore",
-        location: "Jl. Tubagus Ismail II No.2",
-        role: {
-          en: "UI/UX Designer & Graphic Designer",
-          id: "Desainer UI/UX & Desainer Grafis",
-        },
-        period: { en: "Oct 2025 - Present", id: "Okt 2025 - Sekarang" },
-        bullets: [
-          {
-            en: "Built a light/dark dual-theme design system to keep the product visually consistent as it grows.",
-            id: "Membangun design system dua tema (terang/gelap) agar produk tetap konsisten secara visual seiring pertumbuhannya.",
-          },
-          {
-            en: "Turned product requirements into clean, usable layouts — focused on making things clear, not just pretty.",
-            id: "Menerjemahkan kebutuhan produk menjadi layout yang rapi dan mudah dipakai — fokus pada kejelasan, bukan sekadar tampilan.",
-          },
-          {
-            en: "Designed graphic assets for product promotion and app marketing.",
-            id: "Merancang aset grafis untuk promosi produk dan pemasaran aplikasi.",
-          },
-        ],
+        id: "upi",
+        title: "Universitas Pendidikan Indonesia",
+        role: { en: "B.Ed. in Business Education", id: "S1 Pendidikan Bisnis" },
+        period: { en: "2025 – Present", id: "2025 – Sekarang" },
       },
       {
-        id: "bengkel-aplikasi-nusantara",
-        organization: "PT Bengkel Aplikasi Nusantara",
-        location: "Jl. Cibodas Raya, Mutiara Antapani",
-        role: {
-          en: "UI/UX Designer & Junior Frontend Developer",
-          id: "Desainer UI/UX & Junior Frontend Developer",
-        },
-        period: { en: "May 2023 - Sep 2025", id: "Mei 2023 - Sep 2025" },
-        bullets: [
-          {
-            en: "Built and maintained the frontend (and some backend) of a company web portal.",
-            id: "Membangun dan memelihara frontend (serta sebagian backend) portal web perusahaan.",
-          },
-          {
-            en: "Implemented Server-Side Rendering (SSR) in a React.js application to improve SEO and initial render time.",
-            id: "Menerapkan Server-Side Rendering (SSR) di aplikasi React.js untuk meningkatkan SEO dan waktu render awal.",
-          },
-          {
-            en: "Shipped 6 product websites and 4 design systems for the company's web and mobile products.",
-            id: "Merilis 6 website produk dan 4 design system untuk produk web dan mobile perusahaan.",
-          },
-          {
-            en: "Helped redesign how the team ran its app-development process.",
-            id: "Membantu merancang ulang cara tim menjalankan proses pengembangan aplikasi.",
-          },
-        ],
+        id: "dibimbing",
+        title: "Dibimbing UI/UX Bootcamp",
+        role: { en: "Six-month intensive program", id: "Program intensif enam bulan" },
+        period: { en: "Jan – Jul 2025", id: "Jan – Jul 2025" },
+      },
+      {
+        id: "smkn2",
+        title: "SMKN 2 Bandung",
+        role: { en: "Software Engineering", id: "Rekayasa Perangkat Lunak" },
+        period: { en: "2020 – 2023", id: "2020 – 2023" },
       },
     ],
   },

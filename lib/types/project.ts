@@ -54,17 +54,19 @@ export interface ProjectSection {
 }
 
 export interface ProjectDetail {
+  website_url: string | null;
+  case_study_in_progress: boolean;
   id: string;
   slug: string;
-  company: string;
+  company: string | null;
   title_en: string;
   title_id: string;
-  description_en: string;
-  description_id: string;
-  type_en: string;
-  type_id: string;
-  year: number;
-  cover?: ProjectMedia | null;   // ← di sini
+  description_en: string | null;
+  description_id: string | null;
+  type_en: string | null;
+  type_id: string | null;
+  year: number | null;
+  cover?: ProjectMedia | null;
 }
 
 export interface ProjectDetailResponse {

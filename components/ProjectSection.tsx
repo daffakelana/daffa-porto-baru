@@ -43,8 +43,9 @@ export interface ProjectSectionProps {
   title: string;
   description: string;
   image?: string;
+  role: string | null;
   href?: string;
-  readMoreLabel: string;
+  linkLabel: string;
   /** Index di dalam list — menentukan tema dan nomor urut. */
   index?: number;
 }
@@ -56,8 +57,9 @@ export function ProjectSection({
   title,
   description,
   image,
+  role,
   href,
-  readMoreLabel,
+  linkLabel,
   index = 0,
 }: ProjectSectionProps) {
   const { language } = useLanguage();
@@ -68,7 +70,8 @@ export function ProjectSection({
     { label: labels.company, value: company },
     { label: labels.type, value: type },
     { label: labels.year, value: year },
-  ];
+    { label: "Role", value: role },
+  ].filter((row) => row.value);
 
   return (
     <section
@@ -134,7 +137,7 @@ export function ProjectSection({
               className="label-1 group inline-flex w-fit items-center gap-1.5 border-b pb-1 transition-opacity hover:opacity-70"
               style={{ borderColor: theme.hairline }}
             >
-              {readMoreLabel}
+              {linkLabel}
               <ArrowUpRight
                 size={20}
                 className="transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"

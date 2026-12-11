@@ -7,18 +7,9 @@ import { useLanguage } from "@/components/LanguageProvider";
    HERO — split screen (panel gelap + potret full-bleed)
 
    Copy diambil dari lib/i18n.ts (t.hero.*).
-   Yang masih hardcode di file ini: tautan sekunder, teks yang
-   belum ada di i18n, dan path foto. Nanti tinggal dipindah ke
-   site_settings → RPC → mapper → props tanpa ubah markup.
 
-   TINGGI: dipegang oleh masing-masing panel, BUKAN oleh grid.
-   - mobile : 1 kolom — panel gelap minimal satu layar penuh
-              (min-h), gambar mengalir di bawahnya setinggi
-              IMAGE_ROW.
-   - desktop: 2 kolom, dua-duanya setinggi viewport dikurangi
-              navbar.
-   Panel kiri memakai min-h-0 + flex-1 di dalamnya supaya isinya
-   tidak pernah meluber keluar area gelap.
+   Di desktop, tinggi baris grid mengikuti panel teks. Di mobile,
+   gambar berada di bawah teks dengan rasio 4:5.
    ========================================================== */
 
 /* Breakout dari container max-width di page.tsx.
@@ -29,29 +20,13 @@ const FULL_BLEED = "relative left-1/2 ml-[-50vw] w-screen";
 /* Tinggi navbar fixed (py-2 + logo 32px). */
 const NAV_H = 48;
 
-/* Tinggi foto di mobile. Sekarang berdiri sendiri — tidak lagi
-   berebut ruang dengan teks, jadi bebas dibesarkan. Mau pakai
-   rasio? ganti h-[var(--image-row)] di bawah dengan aspect-[4/3]. */
-const IMAGE_ROW = "60svh";
-
-const LINKS = {
-  work: "#work-section",
-  creativeSpace: "https://layers.to/daffadarakelana4kjg3ll60n5",
-};
-
 /* Teks yang belum ada di lib/i18n.ts */
 const EXTRA = {
   en: {
     status: "Open for new projects",
-    findMe: "Find my Design Collection on",
-    creativeSpace: "Layers.to",
-    portraitAlt: "Portrait of Daffa Putra Pratama",
   },
   id: {
     status: "Terbuka untuk Projek Baru",
-    findMe: "Kunjungi koleksi design di",
-    creativeSpace: "Layers.to",
-    portraitAlt: "Potret Daffa Putra Pratama",
   },
 } as const;
 
@@ -65,35 +40,32 @@ const PANEL = {
   muted: "#8C8C8A",
   hairline: "rgba(255,255,255,0.14)",
   dot: "#4ADE80",
-  link: "#FF6A45",
 };
 
 /* ----------------------------------------------------------
    Kata yang bergantian. Set false kalau mau judul statis.
 ---------------------------------------------------------- */
 const ENABLE_WORD_CYCLE = true;
-const CYCLE_INTERVAL_MS = 2000;
-
-type HeroWordKey = "landingPages" | "webApps" | "mobileApps" | "creativeDesign";
-
-const HERO_WORDS: HeroWordKey[] = [
-  "landingPages",
-  "webApps",
-  "mobileApps",
-  "creativeDesign",
-];
-
-/* Warna + gambar per kata. Ganti path-nya sesuai aset kamu;
-   sementara boleh diarahkan ke file yang sama semua. */
-const WORD_CONFIG: Record<HeroWordKey, { color: string; image: string }> = {
-  landingPages: { color: "#34D399", image: "/images/landing-pages.png" },
-  webApps: { color: "#38BDF8", image: "/images/web-apps.png" },
-  mobileApps: { color: "#A78BFA", image: "/images/mobile-apps.png" },
-  creativeDesign: {
-    color: "#FBBF24",
-    image: "/images/creative.png",
-  },
+const WORD_COLORS = {
+  landingPages: "#34D399",
+  webApps: "#38BDF8",
+  mobileApps: "#A78BFA",
 };
+
+type HeroWordKey = keyof typeof WORD_COLORS;
+
+const HERO_SLIDES: { word: HeroWordKey; image: string; project?: string; durationMs: number }[] = [
+  {
+    word: "landingPages", image: "/images/landing-business-ambassador.png",
+    project: "Business Ambassador Champion", durationMs: 2500,
+  },
+  {
+    word: "landingPages", image: "/images/landing-infind.png",
+    project: "InFind", durationMs: 2500,
+  },
+  { word: "webApps", image: "/images/web-apps.png", durationMs: 2000 },
+  { word: "mobileApps", image: "/images/mobile-apps.png", durationMs: 2000 },
+];
 
 const scrollToWork = () => {
   const el = document.getElementById("work-section");
@@ -113,33 +85,36 @@ export function HeroSection() {
   const x = EXTRA[language] ?? EXTRA.en;
 
   const [activeIndex, setActiveIndex] = useState(0);
-  const [paused, setPaused] = useState(false);
+  const [hoveredWord, setHoveredWord] = useState<HeroWordKey | null>(null);
+  const activeSlide = HERO_SLIDES[activeIndex];
+  const activeWord = activeSlide.word;
 
   useEffect(() => {
-    if (!ENABLE_WORD_CYCLE || paused) return;
-    const id = setInterval(
-      () => setActiveIndex((i) => (i + 1) % HERO_WORDS.length),
-      CYCLE_INTERVAL_MS,
-    );
-    return () => clearInterval(id);
-  }, [paused]);
+    if (!ENABLE_WORD_CYCLE) return;
+    let next = (activeIndex + 1) % HERO_SLIDES.length;
+    if (hoveredWord && HERO_SLIDES[next].word !== hoveredWord) {
+      next = HERO_SLIDES.findIndex(slide => slide.word === hoveredWord);
+    }
+    if (next === activeIndex) return;
 
-  const activeWord = HERO_WORDS[activeIndex];
+    const timer = window.setTimeout(() => setActiveIndex(next), activeSlide.durationMs);
+    return () => window.clearTimeout(timer);
+  }, [activeIndex, activeSlide.durationMs, hoveredWord]);
 
   const wordProps = (word: HeroWordKey) => ({
-    onMouseEnter: () => {
-      if (!ENABLE_WORD_CYCLE) return;
-      setActiveIndex(HERO_WORDS.indexOf(word));
-      setPaused(true);
+    onPointerEnter: (event: React.PointerEvent) => {
+      if (!ENABLE_WORD_CYCLE || event.pointerType === "touch") return;
+      if (activeWord !== word) setActiveIndex(HERO_SLIDES.findIndex(slide => slide.word === word));
+      setHoveredWord(word);
     },
-    onMouseLeave: () => setPaused(false),
-    className: `cursor-pointer transition-colors duration-300 ${
+    onPointerLeave: () => setHoveredWord(null),
+    className: `cursor-pointer transition-colors duration-300 motion-reduce:transition-none ${
       ENABLE_WORD_CYCLE && activeWord === word ? "underline" : ""
     }`,
     style: {
       color:
         !ENABLE_WORD_CYCLE || activeWord === word
-          ? WORD_CONFIG[word].color
+          ? WORD_COLORS[word]
           : PANEL.dim,
       textUnderlineOffset: "0.12em",
       textDecorationThickness: "0.05em",
@@ -155,17 +130,10 @@ export function HeroSection() {
         {
           marginTop: NAV_H,
           "--nav-h": `${NAV_H}px`,
-          "--image-row": IMAGE_ROW,
         } as React.CSSProperties
       }
     >
-      {/* Grid tidak lagi memaksa tinggi — tiap kolom mengatur dirinya. */}
       <div className="grid grid-cols-1 lg:grid-cols-2">
-        {/* ============================================
-            KIRI — pesan utama.
-            Mobile: min-h satu layar (boleh memanjang kalau
-            teksnya panjang). Desktop: pas satu layar.
-        ============================================ */}
         <div
             className="
               order-1 flex min-h-[calc(100svh-var(--nav-h))] flex-col gap-5
@@ -226,12 +194,8 @@ export function HeroSection() {
                 {t.hero.headingIntro}{" "}
                 <span {...wordProps("landingPages")}>{t.hero.landingPages}</span>
                 , <span {...wordProps("webApps")}>{t.hero.webApps}</span>,{" "}
-                <span {...wordProps("mobileApps")}>{t.hero.mobileApps}</span>,{" "}
                 {t.hero.and}{" "}
-                <span {...wordProps("creativeDesign")}>
-                  {t.hero.creativeDesign}
-                </span>
-                .
+                <span {...wordProps("mobileApps")}>{t.hero.mobileApps}</span>.
               </h1>
 
               <p
@@ -261,10 +225,8 @@ export function HeroSection() {
             </button>
           </div>
 
-          {/* Kaki panel — tautan sekunder */}
           <p className="label-2 shrink-0" style={{ color: PANEL.muted }}>
-            {x.findMe}{" "}
-            <HeroLink href={LINKS.creativeSpace}>{x.creativeSpace}</HeroLink>
+            © 2026 Daffa Putra Pratama
           </p>
         </div>
 
@@ -276,22 +238,22 @@ export function HeroSection() {
         <div
           className="
             order-2 relative w-full overflow-hidden
-            aspect-[4/5] lg:aspect-auto lg:h-[calc(100svh-var(--nav-h))]
+            aspect-[4/5] lg:aspect-auto
           "
           style={{ backgroundColor: "var(--background-color-default)" }}
         >
-          {HERO_WORDS.map((word) => {
-            const isActive = word === activeWord;
+          {HERO_SLIDES.map((slide, index) => {
+            const isActive = index === activeIndex;
+            const category = t.hero[slide.word];
             return (
               <img
-                key={word}
-                src={WORD_CONFIG[word].image}
-                alt={isActive ? x.portraitAlt : ""}
+                key={slide.image}
+                src={slide.image}
+                alt={slide.project ? `${slide.project} — ${category}` : category}
                 aria-hidden={isActive ? undefined : true}
-                fetchPriority={word === HERO_WORDS[0] ? "high" : "low"}
+                fetchPriority={index === 0 ? "high" : "low"}
                 decoding="async"
-                className="absolute inset-0 size-full object-cover object-[50%_20%] transition-opacity duration-500 ease-out"
-                style={{ opacity: isActive ? 1 : 0 }}
+                className={`absolute inset-0 size-full object-cover object-[50%_20%] transition-opacity duration-500 ease-out motion-reduce:transition-none ${isActive ? "opacity-100" : "opacity-0"}`}
               />
             );
           })}
@@ -301,28 +263,3 @@ export function HeroSection() {
   );
 }
 
-/* ----------------------------------------------------------
-   Tautan kecil di kaki panel. Target/rel diisi otomatis
-   untuk href eksternal.
----------------------------------------------------------- */
-function HeroLink({
-  href,
-  children,
-}: {
-  href: string;
-  children: React.ReactNode;
-}) {
-  const isExternal = href.startsWith("http");
-
-  return (
-    <a
-      href={href}
-      target={isExternal ? "_blank" : undefined}
-      rel={isExternal ? "noopener noreferrer" : undefined}
-      className="rounded-xs underline underline-offset-2 transition-opacity hover:opacity-80 focus-visible:outline-1 focus-visible:outline-current"
-      style={{ color: PANEL.link }}
-    >
-      {children}
-    </a>
-  );
-}

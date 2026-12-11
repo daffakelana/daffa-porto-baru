@@ -40,6 +40,17 @@ function statusOf(fd: FormData): Status {
   return (STATUSES as readonly string[]).includes(s) ? (s as Status) : "draft";
 }
 
+function projectDestination(fd: FormData) {
+  const website = str(fd, "website_url");
+  if (website && (!URL.canParse(website) || !/^https?:\/\//i.test(website))) {
+    throw new Error("Masukkan URL website dengan awalan https:// atau http://.");
+  }
+  return {
+    website_url: website ? new URL(website).href : null,
+    case_study_in_progress: fd.get("case_study_in_progress") === "on",
+  };
+}
+
 function message(e: unknown): string {
   return e instanceof Error ? e.message : "Terjadi kesalahan.";
 }
@@ -64,6 +75,7 @@ export async function createProjectAction(
   let id: string;
   try {
     const project = await createProject({
+      ...projectDestination(fd),
       slug,
       title_en,
       title_id: str(fd, "title_id") ?? title_en,
@@ -104,6 +116,7 @@ export async function updateProjectAction(
 
   try {
     await updateProject(id, {
+      ...projectDestination(fd),
       slug,
       title_en,
       title_id: str(fd, "title_id") ?? title_en,

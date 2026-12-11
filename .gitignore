@@ -39,3 +39,8 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+/data/*.sqlite-journal
+/data/*.sqlite-shm
+/data/*.sqlite-wal
+/media/**/*.pending
