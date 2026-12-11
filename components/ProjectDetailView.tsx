@@ -70,7 +70,7 @@ export function ProjectDetailView({ data }: ProjectDetailViewProps) {
 
         {/* Content */}
         <div className="w-full py-8 pt-[93px] md:pt-[56px]">
-          <div className="container mx-auto flex max-w-[595px] flex-col gap-12 px-4 md:px-0">
+          <div className="container mx-auto flex max-w-[700px] flex-col gap-12 px-4 md:px-0">
           <DetailHeader
               title={title}
               meta={meta}
@@ -88,9 +88,9 @@ export function ProjectDetailView({ data }: ProjectDetailViewProps) {
 
                 <section
                     id={section.id}
-                    className="flex scroll-mt-28 flex-col gap-10"
+                    className="flex scroll-mt-28 flex-col gap-4"
                   >
-                    <h2 className="headline-2-5 text-[var(--text-color-tertiary)]">
+                    <h2 className="headline-2-5 text-[var(--text-color-primary)]">
                       {section.title}
                     </h2>
 
